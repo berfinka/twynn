@@ -1,1 +1,247 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Twynn - A Dynamic Intelligence Layer for Mental Health Care</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bd:#1a3a5c;--bm:#2563a8;--bl:#4a9fd4;--bp:#dbeafe;--ac:#38bdf8;--wh:#ffffff;--lg:#f0f7ff;--td:#1e293b;--tm:#334155;--tl:#64748b}
+    html{scroll-behavior:smooth}
+    body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--td);background:var(--wh);line-height:1.7}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 5%;background:rgba(255,255,255,0.96);backdrop-filter:blur(10px);box-shadow:0 1px 20px rgba(37,99,168,.1)}
+    .logo{font-size:1.6rem;font-weight:800;color:var(--bd)}.logo span{color:var(--bl)}
+    .nav-links{display:flex;gap:2rem;list-style:none}
+    .nav-links a{text-decoration:none;color:var(--tm);font-weight:500;font-size:.95rem;transition:color .2s}
+    .nav-links a:hover{color:var(--bm)}
+    .nav-cta{background:var(--bm);color:var(--wh)!important;padding:.5rem 1.2rem;border-radius:6px}
+    .hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(135deg,var(--bd) 0%,var(--bm) 50%,var(--bl) 100%);padding:8rem 5% 5rem;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;width:600px;height:600px;background:rgba(255,255,255,.05);border-radius:50%;top:-100px;right:-100px}
+    .hi{max-width:700px;position:relative;z-index:1}
+    .badge{display:inline-block;background:rgba(255,255,255,.15);color:var(--wh);padding:.35rem 1rem;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:1.5rem;border:1px solid rgba(255,255,255,.3)}
+    .hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;color:var(--wh);line-height:1.15;margin-bottom:1.5rem}
+    .hero h1 span{color:var(--ac)}
+    .hero p{font-size:1.15rem;color:rgba(255,255,255,.85);margin-bottom:2.5rem;max-width:560px}
+    .btns{display:flex;gap:1rem;flex-wrap:wrap}
+    .btn-w{background:var(--wh);color:var(--bd);padding:.85rem 2rem;border-radius:8px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .2s;display:inline-block;box-shadow:0 4px 15px rgba(0,0,0,.15)}
+    .btn-w:hover{transform:translateY(-2px)}
+    .btn-o{background:transparent;color:var(--wh);padding:.85rem 2rem;border-radius:8px;font-weight:600;font-size:1rem;text-decoration:none;border:2px solid rgba(255,255,255,.5);transition:all .2s;display:inline-block}
+    .btn-o:hover{border-color:var(--wh);background:rgba(255,255,255,.1)}
+    .stats{background:var(--bp);padding:2.5rem 5%;display:flex;justify-content:center;gap:4rem;flex-wrap:wrap}
+    .stat{text-align:center}
+    .snum{font-size:2rem;font-weight:800;color:var(--bm);display:block}
+    .slbl{font-size:.85rem;color:var(--tl);font-weight:500}
+    section{padding:5rem 5%}
+    .si{max-width:1100px;margin:0 auto}
+    .stag{font-size:.8rem;font-weight:700;color:var(--bl);letter-spacing:2px;text-transform:uppercase;margin-bottom:.75rem}
+    .stitle{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;color:var(--bd);margin-bottom:1rem}
+    .ssub{font-size:1.05rem;color:var(--tl);max-width:620px}
+    #problem{background:var(--wh)}
+    .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem}
+    .pcard{background:var(--lg);border-radius:16px;padding:2rem;border-left:4px solid var(--bl);transition:transform .2s}
+    .pcard:hover{transform:translateY(-4px)}
+    .pcard h3{font-size:1.1rem;font-weight:700;color:var(--bd);margin-bottom:.75rem}
+    .pcard p{font-size:.95rem;color:var(--tm)}
+    .pico{font-size:2rem;margin-bottom:1rem}
+    #approach{background:var(--lg)}
+    .acont{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem}
+    .atxt p{color:var(--tm);margin-bottom:1.2rem;font-size:1rem}
+    .tviz{background:var(--wh);border-radius:20px;padding:2rem;box-shadow:0 10px 40px rgba(37,99,168,.1)}
+    .vt{font-size:.9rem;font-weight:700;color:var(--bm);margin-bottom:1.5rem;text-transform:uppercase;letter-spacing:1px}
+    .dlayers{display:flex;flex-direction:column;gap:.75rem}
+    .dl{display:flex;align-items:center;gap:1rem;padding:.85rem 1rem;border-radius:10px;font-size:.9rem;font-weight:600}
+    .dl-c{background:#dbeafe;color:#1d4ed8}.dl-b{background:#dcfce7;color:#15803d}.dl-w{background:#fef3c7;color:#b45309}.dl-p{background:#fce7f3;color:#be185d}
+    .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+    .dl-c .dot{background:#2563eb}.dl-b .dot{background:#16a34a}.dl-w .dot{background:#d97706}.dl-p .dot{background:#db2777}
+    .tbar{margin-top:1.5rem}.tlbl{font-size:.75rem;color:var(--tl);margin-bottom:.5rem}
+    .ttrack{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+    .tfill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--bl),var(--ac));width:78%}
+    #features{background:var(--wh)}
+    .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+    .fcard{border:1px solid var(--bp);border-radius:16px;padding:2rem 1.5rem;transition:all .25s;text-align:center}
+    .fcard:hover{border-color:var(--bl);box-shadow:0 10px 30px rgba(37,99,168,.1);transform:translateY(-4px)}
+    .fico{font-size:2.5rem;margin-bottom:1rem}
+    .fcard h3{font-size:1rem;font-weight:700;color:var(--bd);margin-bottom:.75rem}
+    .fcard p{font-size:.9rem;color:var(--tl)}
+    #mvp{background:var(--bd);color:var(--wh)}
+    #mvp .stitle{color:var(--wh)}#mvp .stag{color:var(--ac)}
+    .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+    .mcard{background:rgba(255,255,255,.08);border-radius:16px;padding:2rem;border:1px solid rgba(255,255,255,.12);transition:background .25s}
+    .mcard:hover{background:rgba(255,255,255,.14)}
+    .mnum{font-size:2.5rem;font-weight:900;color:var(--ac);margin-bottom:.5rem}
+    .mcard h3{font-size:1.05rem;font-weight:700;color:var(--wh);margin-bottom:.75rem}
+    .mcard p{font-size:.9rem;color:rgba(255,255,255,.7)}
+    #vision{background:var(--lg)}
+    .tl{margin-top:3rem;display:flex;flex-direction:column;position:relative}
+    .tl::before{content:'';position:absolute;left:24px;top:0;bottom:0;width:2px;background:var(--bp)}
+    .tli{display:flex;gap:2rem;padding-bottom:2.5rem;position:relative}
+    .tldot{width:50px;height:50px;border-radius:50%;background:var(--bm);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--wh);z-index:1}
+    .tlb h3{font-size:1.05rem;font-weight:700;color:var(--bd);margin-bottom:.5rem;padding-top:.8rem}
+    .tlb p{font-size:.95rem;color:var(--tm)}
+    #why{background:var(--wh)}
+    .wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem}
+    .wcard{background:var(--bp);border-radius:14px;padding:1.75rem;display:flex;gap:1.25rem;align-items:flex-start;transition:transform .2s}
+    .wcard:hover{transform:translateX(4px)}
+    .wico{font-size:1.75rem;flex-shrink:0}
+    .wcard h3{font-size:1rem;font-weight:700;color:var(--bd);margin-bottom:.4rem}
+    .wcard p{font-size:.9rem;color:var(--tm)}
+    #founders{background:var(--lg)}
+    .fg{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:3rem}
+    .fc{background:var(--wh);border-radius:20px;padding:2.5rem;box-shadow:0 4px 20px rgba(37,99,168,.08);transition:transform .2s}
+    .fc:hover{transform:translateY(-4px)}
+    .fav{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--bm),var(--bl));display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;color:var(--wh);margin-bottom:1.25rem}
+    .fc h3{font-size:1.2rem;font-weight:800;color:var(--bd);margin-bottom:.25rem}
+    .fr{font-size:.85rem;font-weight:600;color:var(--bl);margin-bottom:1rem;text-transform:uppercase;letter-spacing:.5px}
+    .fc p{font-size:.95rem;color:var(--tm)}
+    #contact{background:linear-gradient(135deg,var(--bd),var(--bm));color:var(--wh);text-align:center}
+    #contact .stitle{color:var(--wh)}#contact .stag{color:var(--ac)}
+    .cdesc{color:rgba(255,255,255,.8);font-size:1.05rem;max-width:560px;margin:0 auto 2.5rem}
+    .cform{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+    .cform input,.cform textarea{padding:.9rem 1.25rem;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:var(--wh);font-size:1rem;font-family:inherit;outline:none;transition:border-color .2s;width:100%}
+    .cform input::placeholder,.cform textarea::placeholder{color:rgba(255,255,255,.5)}
+    .cform input:focus,.cform textarea:focus{border-color:var(--ac)}
+    .cform textarea{min-height:130px;resize:vertical}
+    .bsub{background:var(--wh);color:var(--bd);padding:.9rem 2.5rem;border-radius:8px;font-weight:700;font-size:1rem;border:none;cursor:pointer;transition:transform .2s}
+    .bsub:hover{transform:translateY(-2px)}
+    footer{background:#0f1f36;color:rgba(255,255,255,.5);text-align:center;padding:2rem 5%;font-size:.85rem}
+    footer a{color:var(--ac);text-decoration:none}
+    .fi{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+    .fi.v{opacity:1;transform:none}
+    @media(max-width:768px){.nav-links{display:none}.pgrid,.acont,.fgrid,.mgrid,.fg,.wgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">Tw<span>y</span>nn</div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#mvp">Product</a></li>
+    <li><a href="#founders">Team</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+<section class="hero">
+  <div class="hi">
+    <div class="badge">Mental Health Innovation</div>
+    <h1>A <span>Dynamic Intelligence</span><br>Layer for Mental Health Care</h1>
+    <p>Twynn transforms fragmented clinical data into continuous, evolving mental health trajectories, empowering clinicians with actionable insight and enabling earlier, more personalized intervention.</p>
+    <div class="btns">
+      <a href="#approach" class="btn-w">Discover Twynn</a>
+      <a href="#contact" class="btn-o">Request a Demo</a>
+    </div>
+  </div>
+</section>
+<div class="stats fi">
+  <div class="stat"><span class="snum">&gt;300M</span><span class="slbl">People affected by depression and anxiety</span></div>
+  <div class="stat"><span class="snum">$1T+</span><span class="slbl">Annual economic burden worldwide</span></div>
+  <div class="stat"><span class="snum">Episodic</span><span class="slbl">Current care model</span></div>
+  <div class="stat"><span class="snum">Continuous</span><span class="slbl">The Twynn approach</span></div>
+</div>
+<section id="problem">
+  <div class="si">
+    <div class="fi"><div class="stag">The Challenge</div><h2 class="stitle">Mental health care is reactive, fragmented, and strained</h2><p class="ssub">Despite massive global demand, care delivery still relies on incomplete snapshots rather than a continuous understanding of patient wellbeing.</p></div>
+    <div class="pgrid">
+      <div class="pcard fi"><div class="pico">&#9203;</div><h3>Episodic and Reactive Care</h3><p>Diagnosis and treatment decisions are based on intermittent conversations and standardized questionnaires, providing only a limited view of how a patient condition evolves over time.</p></div>
+      <div class="pcard fi"><div class="pico">&#128194;</div><h3>Fragmented Data</h3><p>Clinicians work with data scattered across systems and formats, making integration time-consuming and reducing time available for direct patient care.</p></div>
+      <div class="pcard fi"><div class="pico">&#128336;</div><h3>Long Waiting Times</h3><p>Patients face complex care pathways and extended wait times, partly due to inefficiencies in triage, monitoring, and treatment adjustment processes.</p></div>
+      <div class="pcard fi"><div class="pico">&#128161;</div><h3>Limited Longitudinal Insight</h3><p>Without continuous monitoring, meaningful changes in patient conditions can be missed between sessions, delaying intervention and reducing care quality.</p></div>
+    </div>
+  </div>
+</section>
+<section id="approach">
+  <div class="si">
+    <div class="acont">
+      <div class="atxt fi">
+        <div class="stag">Our Approach</div>
+        <h2 class="stitle">From static snapshots to dynamic trajectories</h2>
+        <p>Twynn introduces a longitudinal, trajectory-based approach to mental health care. Instead of isolated data points, Twynn integrates multiple layers of information into a continuous, evolving representation of each patient.</p>
+        <p>By combining clinical assessments, wearable data (Apple Watch, Oura Ring), and patient-reported outcomes, Twynn enables a shift from static evaluation to dynamic understanding.</p>
+        <p><strong>Twynn is designed to augment, not replace, clinical decision-making.</strong></p>
+      </div>
+      <div class="tviz fi">
+        <div class="vt">Integrated Data Layers</div>
+        <div class="dlayers">
+          <div class="dl dl-c"><div class="dot"></div>Clinical Assessments</div>
+          <div class="dl dl-b"><div class="dot"></div>Behavioral Patterns</div>
+          <div class="dl dl-w"><div class="dot"></div>Wearable Data (Apple Watch, Oura)</div>
+          <div class="dl dl-p"><div class="dot"></div>Patient-Reported Outcomes</div>
+        </div>
+        <div class="tbar"><div class="tlbl">Mental Health Trajectory Completeness</div><div class="ttrack"><div class="tfill"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="features">
+  <div class="si">
+    <div class="fi" style="text-align:center"><div class="stag">Core Value Proposition</div><h2 class="stitle">Built for clinicians. Designed for outcomes.</h2><p class="ssub" style="margin:0 auto">Twynn reduces burden, increases insight, and enables timely, personalized support.</p></div>
+    <div class="fgrid">
+      <div class="fcard fi"><div class="fico">&#128279;</div><h3>Unified Data View</h3><p>Integrates fragmented clinical data into a single, interpretable trajectory view for each patient.</p></div>
+      <div class="fcard fi"><div class="fico">&#128200;</div><h3>Session Continuity</h3><p>Enhances continuity between sessions, reducing reliance on retrospective self-report from patients.</p></div>
+      <div class="fcard fi"><div class="fico">&#128276;</div><h3>Early Intervention</h3><p>Highlights meaningful changes over time, enabling clinicians to act before conditions worsen.</p></div>
+      <div class="fcard fi"><div class="fico">&#9889;</div><h3>Reduced Burden</h3><p>Lowers cognitive and administrative load, freeing more time for direct, high-quality patient care.</p></div>
+    </div>
+  </div>
+</section>
+<section id="mvp">
+  <div class="si">
+    <div class="fi" style="text-align:center"><div class="stag">Initial Product</div><h2 class="stitle">MVP: Immediate Value, Scalable Foundation</h2><p style="color:rgba(255,255,255,.7);max-width:600px;margin:0 auto">The first version of Twynn delivers meaningful impact within existing clinical workflows while building high-quality longitudinal datasets.</p></div>
+    <div class="mgrid">
+      <div class="mcard fi"><div class="mnum">01</div><h3>Longitudinal Tracking</h3><p>Continuous monitoring of symptoms and behavioral patterns over time to reveal meaningful trends.</p></div>
+      <div class="mcard fi"><div class="mnum">02</div><h3>Pre-Intake Data Collection</h3><p>Structured collection of patient information before the first clinical session, maximizing efficiency.</p></div>
+      <div class="mcard fi"><div class="mnum">03</div><h3>Clinician Summaries</h3><p>Clear, actionable summaries and trajectory visualizations delivered directly into clinical workflows.</p></div>
+    </div>
+  </div>
+</section>
+<section id="vision">
+  <div class="si">
+    <div class="fi"><div class="stag">Long-Term Vision</div><h2 class="stitle">Evolving into precision mental health</h2><p class="ssub">Our roadmap leads toward a fully personalized, adaptive care platform.</p></div>
+    <div class="tl">
+      <div class="tli fi"><div class="tldot">&#128640;</div><div class="tlb"><h3>Phase 1: MVP Launch</h3><p>Longitudinal symptom tracking, structured pre-intake collection, and clinician-facing trajectory summaries integrated into existing workflows.</p></div></div>
+      <div class="tli fi"><div class="tldot">&#128202;</div><div class="tlb"><h3>Phase 2: Expanded Data Integration</h3><p>Deep integration with wearables and digital health APIs, enriching trajectories with continuous behavioral and physiological signals.</p></div></div>
+      <div class="tli fi"><div class="tldot">&#129516;</div><div class="tlb"><h3>Phase 3: Precision Mental Health</h3><p>Integration of biological, genetic, and biomarker data to support truly personalized and adaptive care pathways.</p></div></div>
+    </div>
+  </div>
+</section>
+<section id="why">
+  <div class="si">
+    <div class="fi"><div class="stag">Market Timing</div><h2 class="stitle">The moment is right for Twynn</h2><p class="ssub">Converging forces make this the ideal time to build an intelligent layer for mental health care.</p></div>
+    <div class="wgrid">
+      <div class="wcard fi"><div class="wico">&#128200;</div><div><h3>Rising Demand and Workforce Pressure</h3><p>Mental health demand is growing faster than clinical capacity, creating urgent need for efficiency-enhancing solutions.</p></div></div>
+      <div class="wcard fi"><div class="wico">&#8987;</div><div><h3>Digital Health Data Availability</h3><p>Widespread adoption of wearables and health apps provides rich, continuous behavioral data streams for the first time.</p></div></div>
+      <div class="wcard fi"><div class="wico">&#129302;</div><div><h3>Advances in AI and Pattern Recognition</h3><p>Modern AI can identify meaningful longitudinal patterns in complex, multi-modal health data at scale.</p></div></div>
+      <div class="wcard fi"><div class="wico">&#127973;</div><div><h3>Need for Efficiency Without Compromise</h3><p>Healthcare systems need solutions that improve throughput and reduce burden without sacrificing care quality.</p></div></div>
+    </div>
+  </div>
+</section>
+<section id="founders">
+  <div class="si">
+    <div class="fi" style="text-align:center"><div class="stag">The Team</div><h2 class="stitle">Built by people who care deeply</h2><p class="ssub" style="margin:0 auto">A multidisciplinary team combining psychology, behavioral science, communication, and entrepreneurship.</p></div>
+    <div class="fg">
+      <div class="fc fi"><div class="fav">L</div><h3>Lea Witte</h3><div class="fr">Co-Founder: Psychology and Research</div><p>Holds a Bachelor degree in Psychology and is pursuing a research Master focused on the interaction between genes, behavior, and health, bringing deep scientific grounding to Twynn evidence-based approach.</p></div>
+      <div class="fc fi"><div class="fav">B</div><h3>Berfin Baran</h3><div class="fr">Co-Founder: Communication and Entrepreneurship</div><p>Completing a Master in Communication Sciences with hands-on startup experience. Serves as Chair of Enactus VU Amsterdam, an incubator for sustainable student-led ventures.</p></div>
+    </div>
+  </div>
+</section>
+<section id="contact">
+  <div class="si">
+    <div class="fi"><div class="stag">Get in Touch</div><h2 class="stitle">Shape the future of mental health care with us</h2>
+    <p class="cdesc">We welcome the opportunity to discuss potential collaboration, partnership, and alignment with ongoing innovation initiatives.</p>
+    <form class="cform" onsubmit="handleSubmit(event)">
+      <input type="text" placeholder="Your Name" required/>
+      <input type="email" placeholder="Your Email" required/>
+      <input type="text" placeholder="Organization or Institution"/>
+      <textarea placeholder="Tell us about your interest in Twynn..."></textarea>
+      <button type="submit" class="bsub">Send Message</button>
+    </form></div>
+  </div>
+</section>
+<footer><p>&copy; 2024 Twynn. A Dynamic Intelligence Layer for Mental Health Care.<br/>Built with purpose by <a href="#founders">Lea Witte and Berfin Baran</a>.</p></footer>
+<script>
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')})},{threshold:.12});
+  document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+  function handleSubmit(e){e.preventDefault();const btn=e.target.querySelector('button');btn.textContent='Message Sent!';btn.style.background='#4ade80';btn.style.color='#14532d';setTimeout(()=>{btn.textContent='Send Message';btn.style.background='';btn.style.color='';e.target.reset();},3000);}
+</script>
+</body>
+</html>
